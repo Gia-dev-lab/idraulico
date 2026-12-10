@@ -1,0 +1,22 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import site from '../data/site';
+import reviews from '../data/reviews';
+
+export const prerender = true;
+const reviewSchema = reviews.map((review) => ({
+  '@type': 'Review',
+  author: { '@type': 'Person', name: review.author },
+  reviewBody: review.body,
+  reviewRating: { '@type': 'Rating', ratingValue: review.rating, bestRating: 5 },
+}));
+---
+
+<SiteLayout title="Recensioni | Idraulica Bertolino" description="Le esperienze dei clienti di Idraulica Bertolino a Torino. Le recensioni saranno pubblicate solo con fonte e consenso verificabili.">
+  {reviewSchema.length > 0 && <script type="application/ld+json" set:html={JSON.stringify(reviewSchema).replace(/</g, '\\u003c')} />}
+  <section class="page-hero page-hero-compact"><p class="section-eyebrow">La fiducia, con trasparenza</p><h1>Leggi le parole<br /><span>di chi ci ha scelto.</span></h1><p>Mostriamo solo recensioni autentiche e verificabili. Non pubblichiamo valutazioni dimostrative o testi inventati.</p></section>
+  <section class="section review-page-section"><SectionHeading eyebrow="Recensioni verificate" title="Uno spazio riservato ai clienti." description="Le recensioni e il collegamento al profilo Google saranno inseriti quando disponibili, con il consenso delle persone." />
+    {reviews.length ? <div class="verified-reviews">{reviews.map((review) => <article class="verified-review"><span class="review-stars" aria-label={`${review.rating} stelle su 5`}>{'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}</span><blockquote>{review.body}</blockquote><p>{review.author}{review.date ? ` · ${review.date}` : ''}</p></article>)}</div> : <div class="review-empty-card"><h2>Stiamo preparando questa sezione.</h2><p>Vuoi raccontarci la tua esperienza o vedere le recensioni su Google?</p>{site.googleReviewsUrl ? <a class="button button-outline" href={site.googleReviewsUrl} target="_blank" rel="noreferrer">Leggi le recensioni su Google <span aria-hidden="true">↗</span></a> : <span class="setup-note">Il link al profilo Google va configurato.</span>}</div>}
+  </section>
+</SiteLayout>

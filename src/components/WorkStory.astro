@@ -1,0 +1,37 @@
+---
+import BeforeAfter from './BeforeAfter.astro';
+import { withBase } from '../utils/paths';
+---
+
+<div class="work-story-grid" data-work-story>
+  <div class="work-story-visual">
+    <div class="work-story-visual-heading">
+      <p class="section-eyebrow">Esempio visivo · non portfolio</p>
+      <span data-work-schema>SCHEMA 01 <i aria-hidden="true"></i> ASCOLTO</span>
+    </div>
+    <BeforeAfter
+      id="bathroom-example"
+      beforeImage={withBase('/images/bathroom-fixtures.webp')}
+      afterImage={withBase('/images/bathroom-renovation.webp')}
+    />
+    <p class="work-story-source">Trascina direttamente sull'immagine per confrontare. Fotografie stock illustrative: nessuna delle immagini mostra un intervento di Idraulica Bertolino.</p>
+  </div>
+  <div class="work-story-chapters">
+    <article class="work-story-chapter is-active" data-story-chapter data-schema-label="SCHEMA 01 · ASCOLTO">
+      <p class="work-story-index">01 <span>ASCOLTO</span></p>
+      <h3>Prima mi racconti cosa succede.</h3>
+      <p>Da quanto tempo noti il problema? Dove compare? Cosa cambia quando apri l'acqua o accendi l'impianto? Si parte dagli indizi, non dal martello.</p>
+    </article>
+    <article class="work-story-chapter" data-story-chapter data-schema-label="SCHEMA 02 · RICERCA">
+      <p class="work-story-index">02 <span>RICERCA</span></p>
+      <h3>Cerco la causa, non solo il segno.</h3>
+      <p>Una macchia o un rubinetto che gocciola sono un punto di partenza. Prima verifico cosa è accessibile e ti spiego cosa ho trovato.</p>
+    </article>
+    <article class="work-story-chapter" data-story-chapter data-schema-label="SCHEMA 03 · ACCORDO">
+      <p class="work-story-index">03 <span>ACCORDO</span></p>
+      <h3>Il da farsi si decide insieme.</h3>
+      <p>Ti propongo l'intervento necessario con parole semplici. Lavoro e costo si concordano prima di iniziare: niente sorprese a fine giornata.</p>
+      <a class="text-link" href={withBase('/contatti')}>Parliamone <span aria-hidden="true">↗</span></a>
+    </article>
+  </div>
+</div>

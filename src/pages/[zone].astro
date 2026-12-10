@@ -1,0 +1,29 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { withBase } from '../utils/paths';
+import SectionHeading from '../components/SectionHeading.astro';
+import zones from '../data/zones.json';
+import services from '../data/services.json';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return zones.map((zone) => ({ params: { zone: `idraulico-${zone.slug}` }, props: { zone } }));
+}
+
+const { zone } = Astro.props;
+---
+
+<SiteLayout title={`Idraulico a ${zone.name} | Idraulica Bertolino`} description={`${zone.intro} Idraulica Bertolino, Torino e cintura.`}>
+  <section class="page-hero page-hero-compact">
+    <p class="section-eyebrow">Torino e cintura · {zone.type}</p>
+    <h1>Idraulico a<br /><span>{zone.name}.</span></h1>
+    <p>{zone.intro}</p>
+    <a class="button button-orange" href={withBase(`/contatti?zona=${encodeURIComponent(zone.name)}#modulo`)}>Raccontaci cosa ti serve <span aria-hidden="true">↗</span></a>
+  </section>
+  <section class="section">
+    <SectionHeading eyebrow="Interventi" title={`Come possiamo aiutarti a ${zone.name}.`} description="Dai piccoli guasti ai progetti per la casa: scegli il servizio e contattaci per verificare la disponibilità nella tua zona." />
+    <div class="service-grid service-grid-full">{services.map((service) => <a class="local-service" href={withBase(`/servizi/${service.slug}`)}><strong>{service.shortTitle}</strong><span>Scopri il servizio <span aria-hidden="true">↗</span></span></a>)}</div>
+    <p class="coverage-note">La copertura e i tempi vengono confermati in base all'indirizzo e al tipo di richiesta.</p>
+  </section>
+</SiteLayout>

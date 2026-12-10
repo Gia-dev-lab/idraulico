@@ -1,0 +1,83 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { withBase } from '../utils/paths';
+import SectionHeading from '../components/SectionHeading.astro';
+import site from '../data/site';
+
+export const prerender = true;
+
+const phoneHref = site.phone ? `tel:${site.phone}` : withBase('/contatti');
+const whatsappHref = site.whatsapp ? `https://wa.me/${site.whatsapp}` : withBase('/contatti');
+
+const steps = [
+  {
+    id: 'chiudi-acqua',
+    title: 'Chiudi il rubinetto generale dell’acqua',
+    text: 'Si trova di solito vicino al contatore o all’ingresso dell’impianto. Chiuderlo ferma l’erogazione in tutta la casa e riduce i danni mentre aspetti.',
+  },
+  {
+    id: 'sicurezza',
+    title: 'Allontanati dall’acqua vicino alle prese',
+    text: 'Se l’acqua ha raggiunto prese, ciabatte o apparecchi elettrici, non toccarli con mani bagnate e non camminare nelle pozze: stacca l’energia dal quadro solo se puoi farlo in sicurezza e da asciutto.',
+  },
+  {
+    id: 'contieni',
+    title: 'Contieni e asciuga ciò che puoi',
+    text: 'Metti contenitori sotto il punto di perdita, asciuga il pavimento e sposta oggetti e tappeti. Se la perdita è dal soffitto, svuota le mensole sottostanti.',
+  },
+  {
+    id: 'non-smontare',
+    title: 'Fotografa, ma non smontare tutto',
+    text: 'Scatta foto del punto in cui esce l’acqua e di eventuali danni: serviranno a te (e all’assicurazione) e a noi per capire da dove partire. Evita di smontare impianti se non sai come rimontarli.',
+  },
+  {
+    id: 'caldaia',
+    title: 'Se c’entra la caldaia, spegnila',
+    text: 'Se senti odore di gas, non azionare interruttori e chiama subito il numero di emergenza del distributore. In caso di blocco senza perdite, annota modello e codice errore mostrato sul display.',
+  },
+  {
+    id: 'contattaci',
+    title: 'Raccontaci dove e da quando',
+    text: 'Descrivi il punto della perdita, da quando succede e se hai già chiuso l’acqua. Una foto del punto interessato ci aiuta a preparare il primo passo, senza costi a sorpresa.',
+  },
+];
+---
+
+<SiteLayout title="Cosa fare se hai una perdita | Idraulica Bertolino Torino" description="I primi passi in caso di perdita d'acqua in casa: chiudere il rubinetto generale, mettere in sicurezza gli elettrici, documentare e chiedere aiuto.">
+  <section class="page-hero page-hero-compact">
+    <p class="section-eyebrow">Emergenza perdita</p>
+    <h1>L’acqua<br /><span>sta uscendo?</span></h1>
+    <p>Segui questi passi nell’ordine. Spunta ogni passaggio man mano che lo completi: quando hai finito, la richiesta giusta è a un tocco.</p>
+    <div class="hero-actions">
+      <a class="button button-orange" href={phoneHref} data-context-cta data-open-label="Chiama ora" data-closed-label="Scrivici su WhatsApp" data-open-href={phoneHref} data-closed-href={whatsappHref}><span data-cta-label>Chiama ora</span> <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href={withBase('/servizi/pronto-intervento')}>Pronto intervento <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <section class="section emergency-section">
+    <SectionHeading eyebrow="I primi minuti" title="Sei azioni, in ordine." description="La checklist resta salvata su questo dispositivo: se chiudi la pagina e torni, ritrovi il punto in cui eri rimasto." />
+    <div data-emergency-checklist>
+      <div class="emergency-progress">
+        <progress data-emergency-progress max={steps.length} value="0" aria-label="Avanzamento checklist">0 di {steps.length}</progress>
+        <p data-emergency-status aria-live="polite">0 di {steps.length} passi completati</p>
+      </div>
+      <ol class="emergency-steps">
+        {steps.map((step, index) => (
+          <li>
+            <label class="emergency-step">
+              <input type="checkbox" data-emergency-check={step.id} />
+              <span><strong><span class="emergency-index">{String(index + 1).padStart(2, '0')}</span> {step.title}</strong><small>{step.text}</small></span>
+            </label>
+          </li>
+        ))}
+      </ol>
+      <div class="emergency-done" data-emergency-done hidden>
+        <h2>Bene, il peggio è contenuto.</h2>
+        <p>Ora raccontaci dove perde e da quando: con foto e comune troviamo il prossimo passo insieme.</p>
+        <div class="hero-actions">
+          <a class="button button-orange" href={withBase('/contatti?servizio=Pronto%20intervento&urgenza=urgente&problema=Perdita%20in%20corso.%20Ho%20gi%C3%A0%20chiuso%20il%20rubinetto%20generale.%20#modulo')}>Invia la richiesta urgente <span aria-hidden="true">↗</span></a>
+          <a class="button button-light" href={whatsappHref} target={site.whatsapp ? '_blank' : undefined} rel={site.whatsapp ? 'noreferrer' : undefined}>Scrivici su WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

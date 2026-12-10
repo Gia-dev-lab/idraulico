@@ -1,0 +1,20 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import StockGallery from '../components/StockGallery.astro';
+import WorkStory from '../components/WorkStory.astro';
+
+export const prerender = true;
+---
+
+<SiteLayout title="Lavori idraulici a Torino | Idraulica Bertolino" description="Una selezione di foto stock illustrative sui servizi idraulici. Le immagini non sono lavori realizzati da Idraulica Bertolino.">
+  <section class="page-hero page-hero-compact"><p class="section-eyebrow">Il lavoro, senza filtri</p><h1>Foto autentiche,<br /><span>quando saranno pronte.</span></h1><p>La galleria dei lavori di Marco sarà aggiornata con immagini originali e autorizzate. Intanto, qui trovi solo fotografie illustrative, chiaramente indicate.</p></section>
+  <section class="section work-page-story" data-reveal>
+    <SectionHeading eyebrow="Il metodo Bertolino" title="Tre passaggi. Nessuna sorpresa." description="Ascolto, ricerca, accordo. Questa è una guida al mio modo di lavorare, non il resoconto di un cantiere specifico." />
+    <WorkStory />
+  </section>
+  <section class="section work-page-section">
+    <SectionHeading eyebrow="Esempi visivi" title="Immagini illustrative, non portfolio." description="Queste foto stock aiutano a visualizzare le attività. Non rappresentano interventi eseguiti da Idraulica Bertolino." />
+    <StockGallery />
+  </section>
+</SiteLayout>

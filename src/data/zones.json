@@ -1,0 +1,14 @@
+[
+  { "slug": "torino", "name": "Torino", "type": "città", "intro": "Interventi idraulici a Torino, dal centro ai quartieri della città. Contattaci e raccontaci di cosa hai bisogno: verifichiamo insieme disponibilità e tempi." },
+  { "slug": "moncalieri", "name": "Moncalieri", "type": "comune", "intro": "Per un guasto o un progetto bagno a Moncalieri, puoi confrontarti direttamente con Marco. Descrivici il lavoro e ti daremo indicazioni chiare." },
+  { "slug": "collegno", "name": "Collegno", "type": "comune", "intro": "Assistenza idraulica e lavori per la casa a Collegno. Raccontaci il problema: ti aiutiamo a valutare il tipo di intervento più adatto." },
+  { "slug": "rivoli", "name": "Rivoli", "type": "comune", "intro": "A Rivoli seguiamo interventi idraulici e progetti di ristrutturazione bagno. Contattaci per verificare tempi e disponibilità." },
+  { "slug": "nichelino", "name": "Nichelino", "type": "comune", "intro": "Hai bisogno di un idraulico a Nichelino? Spiegaci cosa succede o cosa vorresti realizzare: risponderemo con il prossimo passo." },
+  { "slug": "grugliasco", "name": "Grugliasco", "type": "comune", "intro": "Per riparazioni e nuovi impianti a Grugliasco, contattaci con qualche dettaglio e verificheremo insieme come aiutarti." },
+  { "slug": "venaria-reale", "name": "Venaria Reale", "type": "comune", "intro": "Seguiamo richieste idrauliche a Venaria Reale, da una riparazione a un bagno da rinnovare. Scrivici per verificare la copertura." },
+  { "slug": "settimo-torinese", "name": "Settimo Torinese", "type": "comune", "intro": "Per interventi e lavori idraulici a Settimo Torinese, raccontaci la tua esigenza e valuteremo insieme la richiesta." },
+  { "slug": "beinasco", "name": "Beinasco", "type": "comune", "intro": "Un guasto o un progetto per casa a Beinasco? Contattaci: ti forniremo una valutazione iniziale e confermeremo la disponibilità." },
+  { "slug": "orbassano", "name": "Orbassano", "type": "comune", "intro": "Per esigenze idrauliche a Orbassano, puoi inviarci una descrizione e alcune foto: ti aiuteranno a capire come procedere." },
+  { "slug": "chieri", "name": "Chieri", "type": "comune", "intro": "Valutiamo richieste di assistenza e ristrutturazione bagno a Chieri. Contattaci per verificare disponibilità e area di intervento." },
+  { "slug": "vinovo", "name": "Vinovo", "type": "comune", "intro": "Per una riparazione o un nuovo progetto a Vinovo, raccontaci di cosa hai bisogno: ti daremo un riscontro chiaro." }
+]

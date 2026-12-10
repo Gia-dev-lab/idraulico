@@ -1,0 +1,38 @@
+---
+import photos from '../data/stock-media.json';
+import { withBase } from '../utils/paths';
+
+const categories = [...new Set(photos.map((photo) => photo.category))];
+---
+
+<div class="gallery-tools" data-gallery-tools>
+  <div class="gallery-filters" role="group" aria-label="Filtra le foto per tipo di lavoro">
+    <button type="button" data-gallery-filter="all" aria-pressed="true">Tutte</button>
+    {categories.map((category) => <button type="button" data-gallery-filter={category} aria-pressed="false">{category}</button>)}
+  </div>
+  <p class="gallery-status" data-gallery-status aria-live="polite">{photos.length} foto</p>
+</div>
+<div class="stock-gallery" data-stagger data-stock-gallery>
+  {photos.map((photo) => <figure class="stock-gallery-item" data-item data-gallery-item data-category={photo.category}>
+    <div class="stock-gallery-image">
+      <button type="button" data-lightbox-open aria-label={`Apri a schermo intero: ${photo.title}`}>
+        <img src={withBase(photo.image)} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+      </button>
+      <span class="stock-gallery-label">Foto stock · illustrativa</span>
+    </div>
+    <figcaption>
+      <strong>{photo.title}</strong>
+      <a href={photo.sourceUrl} target="_blank" rel="noopener noreferrer">Fonte: {photo.source}</a>
+    </figcaption>
+  </figure>)}
+</div>
+<p class="stock-gallery-note">Queste immagini sono illustrative: non mostrano lavori svolti da Idraulica Bertolino. Le foto degli interventi reali saranno aggiunte con il consenso dei clienti.</p>
+<dialog class="lightbox" data-lightbox aria-label="Anteprima foto">
+  <button type="button" class="lightbox-close" data-lightbox-close aria-label="Chiudi anteprima">×</button>
+  <button type="button" class="lightbox-nav lightbox-prev" data-lightbox-prev aria-label="Foto precedente">‹</button>
+  <figure>
+    <img data-lightbox-image src="" alt="" width="1200" height="800" />
+    <figcaption><span data-lightbox-caption></span><span data-lightbox-counter></span></figcaption>
+  </figure>
+  <button type="button" class="lightbox-nav lightbox-next" data-lightbox-next aria-label="Foto successiva">›</button>
+</dialog>

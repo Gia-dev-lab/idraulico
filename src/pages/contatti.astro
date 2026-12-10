@@ -1,0 +1,23 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import site from '../data/site';
+
+export const prerender = true;
+---
+
+<SiteLayout title="Contatta Idraulica Bertolino | Preventivi a Torino" description="Chiedi un preventivo o descrivi un guasto a Idraulica Bertolino. Risposta diretta da Marco per Torino e cintura.">
+  <section class="page-hero page-hero-compact"><p class="section-eyebrow">Siamo all'ascolto</p><h1>Raccontaci<br /><span>cosa ti serve.</span></h1><p>Descrivi il problema o il lavoro che hai in mente. Più dettagli ci dai, più utile sarà la prima risposta.</p></section>
+  <section id="contatti" class="section contact-page">
+    <div class="contact-aside"><SectionHeading eyebrow="Un primo contatto, senza impegno" title="Parli con Marco." description="Per una perdita urgente, chiamaci appena il numero sarà configurato. Per un preventivo, usa il modulo: puoi allegare una foto." />
+      <div class="contact-methods">
+        <div class="contact-method"><span class="contact-method-icon" aria-hidden="true">↗</span><div><strong>Telefono</strong>{site.phone ? <a href={`tel:${site.phone}`}>{site.phone}</a> : <span class="setup-note">Numero da inserire prima della pubblicazione</span>}</div></div>
+        <div class="contact-method"><span class="contact-method-icon" aria-hidden="true">✉</span><div><strong>Email</strong>{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span class="setup-note">Email da configurare</span>}</div></div>
+        <div class="contact-method"><span class="contact-method-icon" aria-hidden="true">⌖</span><div><strong>Zona</strong><span>{site.address ? `${site.address}, ${site.city}` : `${site.city} e cintura · copertura da confermare`}</span></div></div>
+      </div>
+      <p class="contact-hours">Per le richieste urgenti, la disponibilità viene confermata al momento del contatto.</p>
+    </div>
+    <div class="quote-form-wrap" id="modulo"><QuoteForm /><noscript><p class="setup-note">Per inviare la richiesta guidata, attiva JavaScript nel browser. In alternativa usa i recapiti aziendali configurati nella sezione contatti.</p></noscript></div>
+  </section>
+</SiteLayout>

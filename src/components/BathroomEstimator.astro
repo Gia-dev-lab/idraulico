@@ -1,0 +1,40 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { withBase } from '../utils/paths';
+---
+
+<section class="section estimator-section" data-reveal>
+  <div data-bathroom-estimator>
+    <SectionHeading eyebrow="Stima indicativa" title="Quanto potrebbe costare il bagno?" description="Muovi i controlli per vedere una fascia orientativa. Il prezzo preciso si concorda solo dopo aver visto l'impianto e lo stato dei locali." />
+    <div class="estimator-grid">
+      <div class="estimator-controls">
+        <div class="form-field">
+          <label class="form-label" for="estimator-area">Superficie del bagno: <output data-estimator-area-output for="estimator-area">6 m²</output></label>
+          <input id="estimator-area" type="range" min="3" max="15" step="1" value="6" data-estimator-area />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="estimator-fixtures">Pezzi sanitari</label>
+          <select id="estimator-fixtures" data-estimator-fixtures>
+            <option value="2">2 — wc e lavabo</option>
+            <option value="3" selected>3 — più bidet o doccia</option>
+            <option value="4">4 — più doccia e bidet</option>
+            <option value="5">5 — bagno completo con vasca/doccia</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="estimator-finish">Finitura</label>
+          <select id="estimator-finish" data-estimator-finish>
+            <option value="standard" selected>Standard</option>
+            <option value="premium">Premium</option>
+          </select>
+        </div>
+      </div>
+      <div class="estimator-result">
+        <p class="estimator-label">Fascia indicativa</p>
+        <p class="estimator-value" data-estimator-value aria-live="polite">—</p>
+        <p class="estimator-note">Stima orientativa per i lavori idraulici principali. Materiali, rivestimenti, opere murarie e imprevisti dell'impianto esistente possono modificare la cifra: per questo il sopralluogo viene prima.</p>
+        <a class="button button-orange" href={withBase('/contatti?servizio=Bagno&urgenza=preventivo#modulo')} data-estimator-cta>Porta questi dati nella richiesta <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>

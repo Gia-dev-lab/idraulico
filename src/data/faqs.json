@@ -1,0 +1,26 @@
+[
+  {
+    "question": "Quanto costa un intervento idraulico?",
+    "answer": "Il costo dipende dal tipo di guasto, dai materiali e dal tempo necessario. Prima di iniziare ti spieghiamo l'intervento e i costi previsti. Per una prima valutazione, descrivi il problema e allega una foto."
+  },
+  {
+    "question": "Intervenite anche per le urgenze?",
+    "answer": "Puoi contattarci per perdite, guasti e altri problemi urgenti. La disponibilità dipende dall'orario e dagli interventi in corso: chiamaci o scrivici per verificare subito."
+  },
+  {
+    "question": "In quali zone lavorate?",
+    "answer": "Operiamo a Torino e in diversi comuni della cintura. La disponibilità varia in base alla zona e al tipo di lavoro: contattaci per confermare il tuo indirizzo."
+  },
+  {
+    "question": "Posso chiedere un preventivo per rifare il bagno?",
+    "answer": "Sì. Raccontaci come immagini il nuovo bagno, le dimensioni e le lavorazioni che hai in mente. Se puoi, allega qualche foto: ci aiuterà a preparare un primo confronto."
+  },
+  {
+    "question": "Posso inviare foto del guasto?",
+    "answer": "Sì, nel modulo puoi allegare una foto in formato JPG, PNG o WebP. È facoltativa e serve solo a capire meglio la richiesta; evita di fotografare persone o documenti."
+  },
+  {
+    "question": "Lavorate anche su caldaie e riscaldamento?",
+    "answer": "Valutiamo richieste per caldaie, riscaldamento e climatizzazione. Descrivi l'impianto e il problema: ti confermeremo se possiamo occuparcene e con quali modalità."
+  }
+]

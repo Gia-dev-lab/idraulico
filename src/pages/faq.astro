@@ -1,0 +1,17 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { withBase } from '../utils/paths';
+import SectionHeading from '../components/SectionHeading.astro';
+import FaqList from '../components/FaqList.astro';
+import faqs from '../data/faqs.json';
+
+export const prerender = true;
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) };
+---
+
+<SiteLayout title="Domande frequenti | Idraulica Bertolino Torino" description="Costi, urgenze, zone servite, ristrutturazione bagno e invio foto: le risposte alle domande più comuni.">
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema).replace(/</g, '\\u003c')} />
+  <section class="page-hero page-hero-compact"><p class="section-eyebrow">Tutto più chiaro</p><h1>Domande?<br /><span>Partiamo da qui.</span></h1><p>Risposte semplici alle cose che ci chiedono più spesso. Per tutto il resto, contattaci.</p></section>
+  <section class="section faq-page-section"><SectionHeading eyebrow="Le risposte" title="Prima di metterci al lavoro." /><FaqList searchable /></section>
+  <section class="inline-cta"><p>Non hai trovato quello che cercavi?</p><a class="button button-orange" href={withBase('/contatti')}>Scrivici <span aria-hidden="true">↗</span></a></section>
+</SiteLayout>

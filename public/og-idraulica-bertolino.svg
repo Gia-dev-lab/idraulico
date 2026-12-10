@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Idraulica Bertolino a Torino</title>
+  <desc id="description">Quando l'acqua non aspetta, arriviamo noi.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101d32"/>
+      <stop offset="1" stop-color="#183a51"/>
+    </linearGradient>
+    <linearGradient id="water" x1="840" y1="130" x2="1030" y2="440" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c8f6ff"/>
+      <stop offset=".48" stop-color="#42c6e9"/>
+      <stop offset="1" stop-color="#197fbd"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" rx="34" fill="url(#background)"/>
+  <circle cx="950" cy="315" r="205" fill="#35bfe0" opacity=".08"/>
+  <path d="M950 110c-25 46-116 149-116 234a116 116 0 0 0 232 0c0-85-91-188-116-234Z" fill="url(#water)"/>
+  <path d="M872 345c5 33 25 54 57 58" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="12" opacity=".55"/>
+  <path d="M105 107h54v54h-54z" rx="17" fill="#ff7b35"/>
+  <path d="M132 118c-7 11-17 20-17 31a17 17 0 0 0 34 0c0-11-10-20-17-31Z" fill="#101d32"/>
+  <text x="185" y="144" fill="#fff" font-family="Arial, sans-serif" font-size="31" font-weight="700">IDRAULICA BERTOLINO</text>
+  <text x="105" y="284" fill="#fff" font-family="Arial, sans-serif" font-size="59" font-weight="700" letter-spacing="-2">Quando l'acqua</text>
+  <text x="105" y="355" fill="#fff" font-family="Arial, sans-serif" font-size="59" font-weight="700" letter-spacing="-2">non aspetta,</text>
+  <text x="105" y="426" fill="#55cbe8" font-family="Arial, sans-serif" font-size="59" font-weight="700" letter-spacing="-2">arriviamo noi.</text>
+  <text x="108" y="502" fill="#b6c4d5" font-family="Arial, sans-serif" font-size="23">Idraulico a Torino e cintura · Marco Bertolino</text>
+</svg>

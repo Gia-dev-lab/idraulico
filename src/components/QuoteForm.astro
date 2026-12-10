@@ -1,0 +1,140 @@
+---
+import services from '../data/services.json';
+import { withBase } from '../utils/paths';
+import zones from '../data/zones.json';
+import site from '../data/site';
+
+const isStaticDeploy = process.env.STATIC_DEPLOY === '1';
+---
+
+<form class="quote-form" data-quote-form data-static-form={isStaticDeploy || undefined} data-whatsapp={site.whatsapp || undefined} data-email={site.email || undefined} action={isStaticDeploy ? undefined : withBase('/api/quote')} method="POST" enctype="multipart/form-data">
+  <div class="form-website" hidden aria-hidden="true"><label for="quote-website">Non compilare</label><input id="quote-website" name="website" tabindex="-1" autocomplete="off" /></div>
+  <div class="form-progress" aria-label="Avanzamento richiesta">
+    <span class="form-progress-line"><i data-progress-line></i></span>
+    <div class="form-progress-steps">
+      <button class="form-step-indicator is-current" type="button" data-step-indicator="0" aria-current="step"><b>01</b><small>La richiesta</small></button>
+      <button class="form-step-indicator" type="button" data-step-indicator="1" disabled><b>02</b><small>La priorità</small></button>
+      <button class="form-step-indicator" type="button" data-step-indicator="2" disabled><b>03</b><small>I tuoi dati</small></button>
+    </div>
+  </div>
+
+  <fieldset class="quote-step is-active" data-step="0">
+    <legend tabindex="-1">Di cosa hai bisogno?</legend>
+    <p class="form-step-hint">Due dettagli ci aiutano a capire da dove partire.</p>
+
+    <div class="form-field">
+      <label class="form-label" for="quote-service">Tipo di intervento</label>
+      <select id="quote-service" name="service" required aria-invalid="false" data-error="quote-service-error">
+        <option value="">Seleziona un servizio</option>
+        {services.map((service) => <option value={service.shortTitle}>{service.shortTitle}</option>)}
+        <option value="Altro">Altro / non sono sicuro</option>
+      </select>
+      <p id="quote-service-error" class="field-error" hidden></p>
+    </div>
+
+    <div class="form-field">
+      <label class="form-label" for="quote-description">Descrivi il problema o il progetto</label>
+      <textarea id="quote-description" name="description" rows="4" minlength="10" maxlength="1500" placeholder="Ad esempio: il rubinetto perde sotto il lavello da ieri..." required aria-invalid="false" data-error="quote-description-error"></textarea>
+      <p id="quote-description-error" class="field-error" hidden></p>
+    </div>
+
+    <div class="form-field">
+      <label class="form-label file-label" for="quote-photo">Una foto può aiutarci <span>Facoltativa · JPG, PNG o WebP · max 5 MB</span></label>
+      <div class="file-dropzone" data-file-dropzone>
+        <input id="quote-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="quote-photo-note" data-error="quote-photo-error" />
+        <div class="file-dropzone-prompt" data-file-prompt>
+          <span class="file-dropzone-icon" aria-hidden="true">＋</span>
+          <div>
+            <strong>Trascina qui una foto o scegli dal dispositivo</strong>
+            <small id="quote-photo-note" data-file-name>Facoltativa. Evita persone o documenti nell'immagine.</small>
+          </div>
+        </div>
+        <div class="file-preview" data-file-preview hidden>
+          <img src="" alt="Anteprima foto selezionata" data-file-thumb />
+          <div class="file-preview-meta">
+            <strong data-file-preview-name></strong>
+            <small data-file-preview-size></small>
+          </div>
+          <button class="file-remove" type="button" data-file-remove aria-label="Rimuovi la foto allegata">Rimuovi</button>
+        </div>
+      </div>
+      <p id="quote-photo-error" class="field-error" hidden></p>
+    </div>
+
+    <button class="button button-orange form-next" type="button" data-next>Continua <span aria-hidden="true">→</span></button>
+  </fieldset>
+
+  <fieldset class="quote-step" data-step="1" hidden>
+    <legend tabindex="-1">Quanto è urgente?</legend>
+    <p class="form-step-hint">La disponibilità si conferma al momento del contatto.</p>
+    <div class="urgency-options" data-urgency-group>
+      <label class="urgency-option" data-urgency-level="high"><input type="radio" name="urgency" value="urgente" required data-error="quote-urgency-error" /><span><b>È urgente</b><small>Perdita in corso o guasto che non può aspettare.</small></span></label>
+      <label class="urgency-option"><input type="radio" name="urgency" value="a breve" /><span><b>Nei prossimi giorni</b><small>Vorrei organizzare una riparazione o un controllo.</small></span></label>
+      <label class="urgency-option"><input type="radio" name="urgency" value="preventivo" /><span><b>Sto pianificando</b><small>Vorrei confrontarmi su un lavoro o un preventivo.</small></span></label>
+    </div>
+    <p id="quote-urgency-error" class="field-error" hidden></p>
+    <div class="urgency-alert" data-urgency-alert hidden role="note">
+      <strong>Perdita o emergenza attiva?</strong>
+      <p>
+        {site.phone
+          ? <>Per confermare subito la disponibilità conviene chiamare: <a href={`tel:${site.phone}`}>{site.phone}</a>. Puoi comunque inviare i dettagli qui sotto.</>
+          : <>Per i guasti urgenti la disponibilità si conferma al telefono appena il numero è attivo; intanto puoi inviare qui foto e descrizione.</>}
+      </p>
+    </div>
+    <div class="form-navigation"><button class="button button-back" type="button" data-prev>Indietro</button><button class="button button-orange" type="button" data-next>Continua <span aria-hidden="true">→</span></button></div>
+  </fieldset>
+
+  <fieldset class="quote-step" data-step="2" hidden>
+    <legend tabindex="-1">Come ti ricontattiamo?</legend>
+    <p class="form-step-hint">I dati servono solo per rispondere alla tua richiesta.</p>
+    <div class="form-fields-grid">
+      <div class="form-field">
+        <label class="form-label" for="quote-name">Nome e cognome</label>
+        <input id="quote-name" name="name" autocomplete="name" enterkeyhint="next" minlength="2" maxlength="100" required aria-invalid="false" data-error="quote-name-error" />
+        <p id="quote-name-error" class="field-error" hidden></p>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="quote-city">Comune</label>
+        <input id="quote-city" name="city" autocomplete="address-level2" enterkeyhint="next" minlength="2" maxlength="100" required aria-invalid="false" data-error="quote-city-error" list="quote-city-list" />
+        <datalist id="quote-city-list">{zones.map((zone) => <option value={zone.name}>{zone.name}</option>)}</datalist>
+        <p id="quote-city-error" class="field-error" hidden></p>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="quote-phone">Telefono</label>
+        <input id="quote-phone" name="phone" type="tel" autocomplete="tel" enterkeyhint="next" minlength="6" maxlength="30" required aria-invalid="false" data-error="quote-phone-error" />
+        <p id="quote-phone-error" class="field-error" hidden></p>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="quote-email">Email</label>
+        <input id="quote-email" name="email" type="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" maxlength="254" required aria-invalid="false" data-error="quote-email-error" />
+        <p id="quote-email-error" class="field-error" hidden></p>
+      </div>
+    </div>
+    <div class="quote-summary" data-quote-summary aria-live="polite">
+      <p class="quote-summary-title">Controlla prima di inviare</p>
+      <dl>
+        <div><dt>Intervento</dt><dd data-summary-service>—</dd></div>
+        <div><dt>Problema</dt><dd data-summary-description>—</dd></div>
+        <div><dt>Priorità</dt><dd data-summary-urgency>—</dd></div>
+        <div><dt>Foto</dt><dd data-summary-photo>Nessuna foto</dd></div>
+        <div><dt>Comune</dt><dd data-summary-city>—</dd></div>
+      </dl>
+      <div class="quote-summary-actions">
+        <button class="button button-back" type="button" data-summary-edit="0">Modifica richiesta</button>
+        <button class="button button-back" type="button" data-summary-edit="1">Modifica priorità</button>
+      </div>
+    </div>
+    <div class="form-field">
+      <label class="privacy-check"><input name="privacy" type="checkbox" value="yes" required aria-invalid="false" data-error="quote-privacy-error" /><span>Ho letto l'<a href={withBase('/privacy')} target="_blank" rel="noreferrer">informativa privacy</a> e chiedo di essere ricontattato per questa richiesta.</span></label>
+      <p id="quote-privacy-error" class="field-error" hidden></p>
+    </div>
+    <div class="form-navigation"><button class="button button-back" type="button" data-prev>Indietro</button><button class="button button-orange" type="submit" data-submit>Invia la richiesta <span aria-hidden="true">↗</span></button></div>
+  </fieldset>
+  <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+</form>
+<div class="quote-success" data-quote-success hidden role="status" tabindex="-1">
+  <span class="quote-success-icon" aria-hidden="true">✓</span>
+  <h2>Richiesta inviata.</h2>
+  <p>Grazie per averci scritto. Marco ti ricontatterà appena possibile per confermare disponibilità e prossimi passi.</p>
+  <a class="text-link text-link-dark" href={withBase('/')}>Torna alla pagina iniziale <span aria-hidden="true">↗</span></a>
+</div>

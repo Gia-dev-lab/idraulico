@@ -1,0 +1,29 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { withBase } from '../utils/paths';
+import SectionHeading from '../components/SectionHeading.astro';
+import zones from '../data/zones.json';
+
+export const prerender = true;
+---
+
+<SiteLayout title="Zone servite | Idraulica Bertolino a Torino e cintura" description="Controlla le località di Torino e cintura per richiedere un intervento idraulico. Copertura e disponibilità da confermare in base all'indirizzo.">
+  <section class="page-hero page-hero-compact">
+    <p class="section-eyebrow">Vicino a te</p><h1>Torino e la sua<br /><span>cintura.</span></h1>
+    <p>La nostra base è a Torino. Contattaci per verificare la copertura e i tempi nella tua zona.</p>
+  </section>
+  <section class="section section-pale">
+    <SectionHeading eyebrow="Dove operiamo" title="Località da verificare insieme." description="Se non trovi il tuo comune, chiedici: valuteremo la distanza e la disponibilità." />
+    <div class="zone-search">
+      <label class="form-label" for="zone-search-input">Cerca il tuo comune</label>
+      <input id="zone-search-input" type="search" data-zone-search placeholder="Es. Moncalieri, Rivoli, Venaria…" autocomplete="off" enterkeyhint="search" />
+      <p class="zone-search-status" data-zone-status aria-live="polite">{zones.length} località</p>
+    </div>
+    <div class="zone-grid">{zones.map((zone) => <a class="zone-card" href={withBase(`/idraulico-${zone.slug}`)} data-zone-card data-search-text={`${zone.name} ${zone.type}`.toLowerCase()}><span class="zone-pin" aria-hidden="true">↗</span><span><strong>{zone.name}</strong><small>{zone.type === 'città' ? 'Città' : 'Comune'}</small></span></a>)}</div>
+    <div class="zone-empty" data-zone-empty hidden>
+      <p>Non trovi il tuo comune nell'elenco?</p>
+      <a class="button button-orange" href={withBase('/contatti')} data-zone-empty-cta>Chiedici conferma per la tua zona <span aria-hidden="true">↗</span></a>
+    </div>
+    <p class="coverage-note">L'elenco è indicativo: la copertura effettiva va confermata con Marco prima di fissare un intervento.</p>
+  </section>
+</SiteLayout>

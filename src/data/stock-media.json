@@ -1,0 +1,32 @@
+[
+  {
+    "image": "/images/plumbing-pump.webp",
+    "alt": "Tecnico al lavoro su una pompa per impianto idraulico",
+    "width": 1200,
+    "height": 2133,
+    "title": "Manutenzione di un impianto",
+    "category": "Impianti",
+    "source": "Pexels · foto 35290675",
+    "sourceUrl": "https://www.pexels.com/photo/focused-technician-working-with-water-pump-35290675/"
+  },
+  {
+    "image": "/images/boiler-service.webp",
+    "alt": "Tecnico che esegue un controllo su una caldaia",
+    "width": 1200,
+    "height": 800,
+    "title": "Assistenza caldaie",
+    "category": "Caldaie",
+    "source": "Pexels · foto 7859953",
+    "sourceUrl": "https://www.pexels.com/photo/plumber-repairing-power-source-7859953/"
+  },
+  {
+    "image": "/images/bathroom-renovation.webp",
+    "alt": "Bagno rinnovato con rivestimenti moderni",
+    "width": 1200,
+    "height": 800,
+    "title": "Idee per il bagno",
+    "category": "Bagno",
+    "source": "Pexels · foto 40701259",
+    "sourceUrl": "https://www.pexels.com/photo/modern-renovated-bathroom-with-marble-tile-in-akron-40701259/"
+  }
+]

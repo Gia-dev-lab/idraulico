@@ -1,0 +1,22 @@
+---
+import site from '../data/site';
+import { withBase } from '../utils/paths';
+
+const phoneHref = site.phone ? `tel:${site.phone}` : withBase('/contatti');
+const whatsappHref = site.whatsapp ? `https://wa.me/${site.whatsapp}` : withBase('/contatti');
+---
+
+<nav class="contact-dock" aria-label="Contatti rapidi" data-contact-dock transition:persist>
+  <a href={phoneHref}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11 11 0 0 0 3.4.5 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .5 3.4 1 1 0 0 1-.2 1z" fill="currentColor"/></svg>
+    <span>Chiama</span>
+  </a>
+  <a href={whatsappHref} target={site.whatsapp ? '_blank' : undefined} rel={site.whatsapp ? 'noreferrer' : undefined}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.7 7.6L3 20.5l1.3-4.7a8.6 8.6 0 1 1 16.2-4.2ZM12 4.7a6.8 6.8 0 0 0-5.8 10.3l.2.3-.8 2.7 2.8-.7.3.2A6.8 6.8 0 1 0 12 4.7Zm3.8 9.6c-.2-.1-1.2-.6-1.4-.7s-.3-.1-.5.1-.5.7-.7.8-.3.2-.5.1a5.6 5.6 0 0 1-1.7-1 6.3 6.3 0 0 1-1.2-1.5c-.1-.2 0-.3.1-.4l.4-.5.2-.3v-.3c-.1-.1-.5-1.2-.7-1.6-.2-.4-.4-.4-.5-.4h-.4c-.2 0-.4.1-.6.3s-.8.8-.8 1.8.8 2 .9 2.1a9 9 0 0 0 3.5 3.1c.5.2.8.3 1.1.4.4.1.8.1 1.1.1.3 0 1.2-.5 1.4-1s.2-.9.2-1-.1-.1-.3-.2Z" fill="currentColor"/></svg>
+    <span>WhatsApp</span>
+  </a>
+  <a class="dock-quote" href={withBase('/contatti')}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
+    <span>Preventivo</span>
+  </a>
+</nav>

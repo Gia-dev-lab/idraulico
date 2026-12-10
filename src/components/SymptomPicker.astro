@@ -1,0 +1,59 @@
+---
+import site from '../data/site';
+import { withBase } from '../utils/paths';
+
+const symptoms = [
+  {
+    title: "Perdita d'acqua in corso",
+    description: 'Gocciola, cola o si allaga: agisci subito e raccontaci dove succede.',
+    service: 'Pronto intervento',
+    urgency: 'urgente',
+    problem: 'Perdita in corso. ',
+    whatsappText: 'Ciao, ho una perdita d’acqua in corso e vorrei un intervento urgente.',
+  },
+  {
+    title: 'Scarico bloccato',
+    description: "L'acqua non defluisce o risale: dicci quale scarico è coinvolto.",
+    service: 'Pronto intervento',
+    urgency: 'urgente',
+    problem: 'Scarico bloccato. ',
+    whatsappText: 'Ciao, ho uno scarico bloccato e vorrei un intervento.',
+  },
+  {
+    title: 'Caldaia in blocco',
+    description: 'Niente acqua calda o riscaldamento fermo: annota modello ed errore visualizzato.',
+    service: 'Caldaie',
+    urgency: 'urgente',
+    problem: 'Caldaia in blocco. ',
+    whatsappText: 'Ciao, la mia caldaia è in blocco e vorrei assistenza.',
+  },
+  {
+    title: 'Rifare il bagno',
+    description: 'Hai in mente un nuovo bagno? Dimensioni e idee aiutano a partire bene.',
+    service: 'Bagno',
+    urgency: 'preventivo',
+    problem: 'Vorrei rifare il bagno. ',
+    whatsappText: 'Ciao, vorrei un confronto per rifare il bagno.',
+  },
+];
+---
+
+<div class="symptom-picker">
+  <div class="symptom-grid" data-stagger>
+    {symptoms.map((symptom) => {
+      const formHref = withBase(`/contatti?servizio=${encodeURIComponent(symptom.service)}&urgenza=${symptom.urgency}&problema=${encodeURIComponent(symptom.problem)}#modulo`);
+      const whatsappHref = site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(symptom.whatsappText)}` : undefined;
+      return (
+        <article class="symptom-card" data-item>
+          <h3>{symptom.title}</h3>
+          <p>{symptom.description}</p>
+          <div class="symptom-actions">
+            <a class="text-link text-link-dark" href={formHref}>Inizia la richiesta <span aria-hidden="true">↗</span></a>
+            {whatsappHref && <a class="text-link text-link-dark" href={whatsappHref} target="_blank" rel="noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>}
+          </div>
+        </article>
+      );
+    })}
+  </div>
+  <p class="symptom-guide-note">Non sai da dove partire? <a href={withBase('/cosa-fare-se-hai-una-perdita')}>Leggi cosa fare in caso di perdita</a>.</p>
+</div>

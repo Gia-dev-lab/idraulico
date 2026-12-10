@@ -1,0 +1,26 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { withBase } from '../utils/paths';
+import SectionHeading from '../components/SectionHeading.astro';
+
+export const prerender = true;
+---
+
+<SiteLayout title="Chi siamo | Idraulica Bertolino a Torino" description="Conosci Marco Bertolino: un referente diretto, spiegazioni semplici e cura per la casa. Idraulica Bertolino a Torino e cintura.">
+  <section class="page-hero page-hero-compact" data-reveal>
+    <p class="section-eyebrow">Una persona, non un centralino</p><h1>Ciao, sono Marco.<br /><span>Piacere di conoscerti.</span></h1>
+    <p>Quando mi chiami, parli direttamente con me. Ascolto il problema, ti spiego cosa possiamo fare e concordiamo il lavoro prima di iniziare.</p>
+    <a class="button button-orange" href={withBase('/contatti')}>Parliamone <span aria-hidden="true">↗</span></a>
+  </section>
+  <section class="section about-story" data-reveal>
+    <div class="about-visual">
+      <img src={withBase('/images/tools-detail.webp')} alt="Dettaglio di attrezzi idraulici, foto stock illustrativa" width="1000" height="1333" loading="lazy" decoding="async" />
+      <span class="about-visual-label">FOTO STOCK · NON RITRAE MARCO<br /><small>Immagine illustrativa del mestiere.</small></span>
+    </div>
+    <div class="about-copy"><SectionHeading eyebrow="Il mio modo di lavorare" title="La fiducia comincia da una buona spiegazione." /><p>Un guasto mette in agitazione. Un cantiere può sembrare complicato. Il mio compito è rendere le cose più semplici: capiamo insieme cosa serve, valutiamo le opzioni e ci accordiamo prima di partire.</p><p>Mi prendo cura degli spazi in cui lavoro. Proteggo quello che posso, tengo pulito e ti aggiorno mentre procediamo. Sono attenzioni piccole, ma per me fanno parte del lavoro.</p><p><strong>Idraulica Bertolino è il mio lavoro, e ci metto la faccia.</strong></p><a class="text-link text-link-dark" href={withBase('/lavori')}>Guarda come lavoriamo <span aria-hidden="true">↗</span></a></div>
+  </section>
+  <section class="section values-section">
+    <SectionHeading eyebrow="Cose semplici, fatte bene" title="Le promesse che contano." />
+    <div class="values-grid" data-stagger><article data-item><span>01</span><h3>Ascoltare</h3><p>Prima di parlare di soluzioni, capiamo davvero cosa ti serve.</p></article><article data-item><span>02</span><h3>Essere chiari</h3><p>Ti spiego il lavoro, i tempi e i costi senza tecnicismi.</p></article><article data-item><span>03</span><h3>Avere cura</h3><p>Rispetto la tua casa e controllo il risultato prima di andare via.</p></article></div>
+  </section>
+</SiteLayout>

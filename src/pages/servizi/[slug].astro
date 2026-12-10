@@ -1,0 +1,39 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { withBase } from '../../utils/paths';
+import ServiceCard from '../../components/ServiceCard.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import BathroomEstimator from '../../components/BathroomEstimator.astro';
+import services from '../../data/services.json';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const related = services.filter((item) => item.slug !== service.slug).slice(0, 3);
+---
+
+<SiteLayout title={`${service.title} a Torino | Idraulica Bertolino`} description={`${service.description} Servizio a Torino e cintura.`}>
+  <section class="page-hero page-hero-compact">
+    <p class="section-eyebrow">{service.eyebrow}</p>
+    <h1>{service.title}<br /><span>a Torino e cintura.</span></h1>
+    <p>{service.description}</p>
+    <div class="hero-actions"><a class="button button-orange" href={withBase(`/contatti?servizio=${encodeURIComponent(service.shortTitle)}#modulo`)}>Richiedi un preventivo <span aria-hidden="true">↗</span></a><a class="text-link" href={withBase('/servizi')}>Tutti i servizi</a></div>
+    {service.image && <img class="service-hero-image" src={withBase(service.image)} alt={service.imageAlt} width={service.imageWidth} height={service.imageHeight} loading="lazy" decoding="async" transition:name={`service-image-${service.slug}`} />}
+  </section>
+  <section class="section service-detail">
+    <div class="detail-note"><span class="detail-check" aria-hidden="true">✓</span><p>{service.highlight}</p></div>
+    <div>
+      <SectionHeading eyebrow="Come ti aiutiamo" title="Dalla prima domanda al lavoro finito." description="Ogni casa è diversa. Prima ascoltiamo, poi valutiamo e concordiamo il da farsi." />
+      <ul class="check-list">{service.details.map((item) => <li><span aria-hidden="true">✓</span>{item}</li>)}</ul>
+    </div>
+  </section>
+  {service.slug === 'ristrutturazione-bagno' && <BathroomEstimator />}
+  <section class="section section-pale">
+    <SectionHeading eyebrow="Altri servizi" title="Hai bisogno anche di altro?" />
+    <div class="service-grid service-grid-related service-grid-editorial">{related.map((item) => <ServiceCard {...item} compact />)}</div>
+  </section>
+</SiteLayout>

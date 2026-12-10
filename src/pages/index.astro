@@ -1,0 +1,152 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { withBase, withBaseSrcset } from '../utils/paths';
+import SectionHeading from '../components/SectionHeading.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import WorkStory from '../components/WorkStory.astro';
+import FaqList from '../components/FaqList.astro';
+import SymptomPicker from '../components/SymptomPicker.astro';
+import site from '../data/site';
+import services from '../data/services.json';
+import zones from '../data/zones.json';
+import reviews from '../data/reviews';
+
+export const prerender = true;
+
+const phoneHref = site.phone ? `tel:${site.phone}` : withBase('/contatti');
+const whatsappHref = site.whatsapp ? `https://wa.me/${site.whatsapp}` : withBase('/contatti');
+const metrics = [
+  { value: site.metrics.experienceYears, label: 'Anni di esperienza', suffix: '+' },
+  { value: site.metrics.interventions, label: 'Interventi realizzati', suffix: '+' },
+  { value: site.metrics.googleRating, label: 'Valutazione verificata', suffix: '/5' },
+].filter((metric) => metric.value !== null);
+---
+
+<SiteLayout
+  title="Idraulica Bertolino | Idraulico a Torino e cintura"
+  description="Pronto intervento idraulico, caldaie e ristrutturazione bagno a Torino e cintura. Parla direttamente con Marco Bertolino."
+>
+  <section class="hero" data-water-ripples>
+    <div class="hero-content">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> Torino · idraulica di casa</p>
+      <h1>Quando l'acqua<br /><span>non aspetta,</span><br />arriviamo noi.</h1>
+      <p class="hero-description">Sono Marco. Prima capisco da dove arriva il problema; poi ti spiego cosa serve fare, senza tecnicismi e senza sorprese.</p>
+      <div class="hero-actions">
+        <a class="button button-orange" href={phoneHref} data-context-cta data-open-label="Chiama ora" data-closed-label="Scrivici su WhatsApp" data-open-href={phoneHref} data-closed-href={whatsappHref}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11 11 0 0 0 3.4.5 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .5 3.4 1 1 0 0 1-.2 1z" fill="currentColor"/></svg>
+          <span data-cta-label>Chiama ora</span>
+        </a>
+        <a class="button button-glass" href={whatsappHref}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.6 8.6 0 0 1-12.7 7.6L3 20.5l1.3-4.7a8.6 8.6 0 1 1 16.2-4.2ZM12 4.7a6.8 6.8 0 0 0-5.8 10.3l.2.3-.8 2.7 2.8-.7.3.2A6.8 6.8 0 1 0 12 4.7Zm3.8 9.6c-.2-.1-1.2-.6-1.4-.7s-.3-.1-.5.1-.5.7-.7.8-.3.2-.5.1a5.6 5.6 0 0 1-1.7-1 6.3 6.3 0 0 1-1.2-1.5c-.1-.2 0-.3.1-.4l.4-.5.2-.3v-.3c-.1-.1-.5-1.2-.7-1.6-.2-.4-.4-.4-.5-.4h-.4c-.2 0-.4.1-.6.3s-.8.8-.8 1.8.8 2 .9 2.1a9 9 0 0 0 3.5 3.1c.5.2.8.3 1.1.4.4.1.8.1 1.1.1.3 0 1.2-.5 1.4-1s.2-.9.2-1-.1-.1-.3-.2Z" fill="currentColor"/></svg>
+          Scrivici su WhatsApp
+        </a>
+        <a class="text-link" href={withBase('/contatti')}>Richiedi un preventivo <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-assurance">
+        <span class="assurance-icon" aria-hidden="true">01</span>
+        <p><strong>Prima guardo. Poi ti spiego.</strong><br />Il lavoro e il costo si concordano prima di iniziare.</p>
+      </div>
+      <div class="hero-spec-line" aria-label="Specializzazioni">
+        <span>PERDITE</span><span>IMPIANTI</span><span>BAGNI</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-photo-frame">
+        <picture>
+          <source media="(max-width: 63.99rem)" srcset={withBaseSrcset('/images/technician-workshop-mobile-656.webp 656w, /images/technician-workshop-mobile-960.webp 960w, /images/technician-workshop-mobile-1200.webp 1200w')} sizes="90vw" type="image/webp" />
+          <img src={withBase('/images/technician-workshop-720.webp')} srcset={withBaseSrcset('/images/technician-workshop-640.webp 640w, /images/technician-workshop-720.webp 720w, /images/technician-workshop.webp 1200w')} sizes="(min-width: 64rem) 42vw, 90vw" alt="Foto stock illustrativa di un tecnico al lavoro su un impianto idraulico" width="720" height="1280" fetchpriority="high" loading="eager" decoding="async" />
+        </picture>
+        <canvas class="water-ripple-canvas" aria-hidden="true"></canvas>
+        <span class="hero-stock-label">Foto stock · illustrativa</span>
+      </div>
+      <div class="art-caption"><span class="caption-icon" aria-hidden="true">↗</span><span>Metodo Bertolino<br /><strong>Prima la causa.</strong></span></div>
+    </div>
+    <div class="hero-bottom">
+      <span>IDRAULICA · TORINO E CINTURA</span>
+      <a href="#servizi">Scopri come possiamo aiutarti <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+  {metrics.length > 0 && <section class="metrics-strip" aria-label="Esperienza e recensioni">
+    {metrics.map((metric) => <div class="metric-item"><strong data-counter={metric.value} data-suffix={metric.suffix}>{metric.value}{metric.suffix}</strong><span>{metric.label}</span></div>)}
+  </section>}
+  <section class="section symptom-section" data-reveal>
+    <SectionHeading eyebrow="Parti da qui" title="Che problema hai?" description="Tocca la situazione che assomiglia di più alla tua: arriviamo al modulo già indirizzati, senza dover ricominciare da capo." />
+    <SymptomPicker />
+  </section>
+  <section id="servizi" class="section services-section" data-reveal>
+    <SectionHeading eyebrow="Dall'urgenza al progetto" title="Lavori idraulici, fatti con criterio." description="Una riparazione urgente o un bagno da ripensare: troviamo insieme la strada più semplice." />
+    <div class="service-grid service-grid-editorial" data-stagger>
+      {services.map((service) => <ServiceCard {...service} />)}
+      <a class="service-card service-card-custom" href={withBase('/contatti')} data-item>
+        <span class="custom-card-badge">Un caso particolare?</span>
+        <span class="custom-card-title">Parliamone.<br /><span>Troviamo una soluzione.</span></span>
+        <span class="custom-card-link">Raccontaci di cosa hai bisogno <span aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+    <p class="section-stock-note">Le fotografie dei servizi sono immagini stock illustrative.</p>
+  </section>
+  <section class="section trust-section" data-reveal>
+    <div class="trust-copy">
+      <p class="section-eyebrow">Il modo Bertolino</p>
+      <h2>In casa tua.<br /><span>Con rispetto.</span></h2>
+      <p>Un idraulico entra in uno spazio personale. Per questo ci presentiamo, ascoltiamo e proteggiamo ciò che ti sta a cuore. E alla fine lasciamo tutto in ordine.</p>
+      <a class="button button-outline" href={withBase('/chi-siamo')}>Conosci Marco <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="trust-grid" data-stagger>
+      <article class="trust-card trust-card-large" data-item><span class="trust-number">01</span><h3>Parli direttamente<br />con chi interviene.</h3><p>Niente passaggi a vuoto. Ti spieghiamo cosa vediamo e come possiamo risolverlo.</p><span class="trust-symbol" aria-hidden="true">↗</span></article>
+      <article class="trust-card" data-item><span class="trust-number">02</span><h3>Costi chiari,<br />prima di iniziare.</h3><p>Concordiamo insieme il lavoro e il preventivo.</p></article>
+      <article class="trust-card trust-card-accent" data-item><span class="trust-number">03</span><h3>Finiture curate.<br />Casa rispettata.</h3><p>La qualità si vede anche da come lasciamo il cantiere.</p><svg class="trust-drop" viewBox="0 0 120 120" aria-hidden="true"><path d="M12 18h42v22h37v58"/><path d="M12 11v14m79 65h17"/><circle cx="54" cy="40" r="7"/><path d="M88 61c-4 6-7 9-7 13a7 7 0 0 0 14 0c0-4-3-7-7-13Z"/></svg></article>
+    </div>
+  </section>
+  <section class="section work-section" data-reveal>
+    <div class="work-heading">
+      <SectionHeading eyebrow="Il mestiere, da vicino" title="Il lavoro, fatto con cura." description="Prima di toccare un impianto, voglio capire da dove arriva il problema. Le immagini sono esempi stock, non lavori reali." />
+      <a class="text-link text-link-dark" href={withBase('/lavori')}>Galleria e aggiornamenti <span aria-hidden="true">↗</span></a>
+    </div>
+    <WorkStory />
+  </section>
+  <section class="section areas-section" data-reveal>
+    <div class="areas-heading"><SectionHeading eyebrow="A casa tua" title="Torino e la cintura." description="La copertura varia in base alla zona e al tipo di richiesta. Chiedici conferma prima di fissare." /><a class="button button-outline" href={withBase('/zone-servite')}>Controlla la tua zona <span aria-hidden="true">↗</span></a></div>
+    <div class="area-chips">{zones.slice(0, 8).map((zone) => <a href={withBase(`/idraulico-${zone.slug}`)}>{zone.name}<span aria-hidden="true">↗</span></a>)}</div>
+  </section>
+  <section class="section reviews-section" data-reveal>
+    <div class="review-card">
+      <div><p class="section-eyebrow">La fiducia si costruisce</p><h2>Le parole giuste<br /><span>sono le tue.</span></h2></div>
+      {reviews.length ? (
+        <div class="review-highlight" data-review-carousel>
+          <div class="review-slides">
+            {reviews.map((review, index) => (
+              <div class="review-slide" data-review-slide hidden={index > 0}>
+                <span class="review-stars" aria-label={`${review.rating} stelle su 5`}>{'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}</span>
+                <blockquote>“{review.body}”</blockquote>
+                <p class="review-author">{review.author}{review.date ? ` · ${review.date}` : ''}</p>
+              </div>
+            ))}
+          </div>
+          <a href={withBase('/recensioni')}>Tutte le recensioni <span aria-hidden="true">↗</span></a>
+          {reviews.length > 1 && (
+            <div class="review-controls">
+              <button type="button" data-review-prev aria-label="Recensione precedente">←</button>
+              <div class="review-dots">
+                {reviews.map((_, index) => <button type="button" data-review-dot={index} aria-label={`Vai alla recensione ${index + 1}`} aria-current={index === 0 ? 'true' : undefined}></button>)}
+              </div>
+              <button type="button" data-review-next aria-label="Recensione successiva">→</button>
+            </div>
+          )}
+        </div>
+      ) : (
+        <div class="review-empty"><p>Le recensioni verificate dei clienti saranno pubblicate qui, con il loro permesso.</p><a href={withBase('/recensioni')}>Come raccogliamo le recensioni <span aria-hidden="true">↗</span></a></div>
+      )}
+      <span class="review-mark" aria-hidden="true">“</span>
+    </div>
+  </section>
+  <section class="section faq-section" data-reveal>
+    <div class="faq-intro"><p class="section-eyebrow">Le domande più comuni</p><h2>Prima di chiamarci,<br /><span>se vuoi.</span></h2><p>Hai un dubbio diverso? Ci trovi dall'altra parte del telefono.</p><a class="text-link text-link-dark" href={withBase('/faq')}>Tutte le risposte <span aria-hidden="true">↗</span></a></div>
+    <FaqList limit={4} />
+  </section>
+  <section class="final-cta">
+    <div><p class="section-eyebrow">Siamo qui per aiutarti</p><h2>Raccontaci cosa<br />succede.</h2><p>Una telefonata, un messaggio o una richiesta di preventivo. Il primo passo è semplice.</p></div>
+    <div class="final-cta-actions"><a class="button button-orange" href={phoneHref} data-context-cta data-open-label="Chiama ora" data-closed-label="Scrivici su WhatsApp" data-open-href={phoneHref} data-closed-href={whatsappHref}><span data-cta-label>Chiama ora</span> <span aria-hidden="true">↗</span></a><a class="button button-light" href={withBase('/contatti')}>Chiedi un preventivo <span aria-hidden="true">↗</span></a></div>
+    <svg class="cta-orb" viewBox="0 0 300 300" aria-hidden="true"><path d="M22 28h78v58h86v72h90"/><path d="M22 44h60v58h88v72h106"/><circle cx="100" cy="86" r="8"/><circle cx="186" cy="158" r="8"/><path d="M272 144v32m-16-16h32"/></svg>
+  </section>
+</SiteLayout>

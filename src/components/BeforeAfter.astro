@@ -1,0 +1,27 @@
+---
+import { withBase } from '../utils/paths';
+
+interface Props {
+  id: string;
+  beforeImage: string;
+  afterImage: string;
+}
+
+const { id, beforeImage, afterImage } = Astro.props;
+---
+
+<div class="before-after" data-before-after>
+  <div class="ba-frame" data-ba-frame>
+    <div class="ba-scene ba-after" aria-hidden="true">
+      <img src={withBase(afterImage)} alt="" loading="lazy" decoding="async" draggable="false" />
+    </div>
+    <div class="ba-scene ba-before" aria-hidden="true">
+      <img src={withBase(beforeImage)} alt="" loading="lazy" decoding="async" draggable="false" />
+    </div>
+    <span class="ba-label ba-label-before">Prima · esempio</span>
+    <span class="ba-label ba-label-after">Dopo · esempio</span>
+    <div class="ba-divider" aria-hidden="true"><span>↔</span></div>
+  </div>
+  <label class="sr-only" for={`${id}-range`}>Sposta il divisore per confrontare due immagini illustrative</label>
+  <input id={`${id}-range`} class="ba-range" type="range" min="0" max="100" value="52" aria-label="Confronta due immagini stock illustrative, non rappresentative di lavori reali" />
+</div>

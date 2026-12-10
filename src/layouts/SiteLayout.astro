@@ -1,0 +1,165 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { withBase } from '../utils/paths';
+import site from '../data/site';
+import zones from '../data/zones.json';
+import reviews from '../data/reviews';
+import CookieBanner from '../components/CookieBanner.astro';
+import ContactDock from '../components/ContactDock.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+}
+
+const { title, description, canonicalPath = Astro.url.pathname } = Astro.props;
+const publicSiteUrl = import.meta.env.SITE_URL;
+const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const canonicalUrl = publicSiteUrl && Astro.site ? new URL(canonicalPath, Astro.site).toString() : undefined;
+const phoneHref = site.phone ? `tel:${site.phone}` : withBase('/contatti');
+const whatsappHref = site.whatsapp ? `https://wa.me/${site.whatsapp}` : withBase('/contatti');
+const businessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Plumber',
+  name: site.legalName,
+  url: publicSiteUrl || undefined,
+  telephone: site.phone || undefined,
+  email: site.email || undefined,
+  address: site.address ? {
+    '@type': 'PostalAddress',
+    streetAddress: site.address,
+    addressLocality: site.city,
+    addressRegion: site.region,
+    postalCode: site.postalCode || undefined,
+    addressCountry: site.country,
+  } : undefined,
+  areaServed: zones.map((zone) => ({ '@type': zone.type === 'città' ? 'City' : 'AdministrativeArea', name: zone.name })),
+  openingHoursSpecification: site.hours.length ? site.hours.map((hours) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][hours.day],
+    opens: hours.opens,
+    closes: hours.closes,
+  })) : undefined,
+  review: reviews.length ? reviews.map((review) => ({
+    '@type': 'Review',
+    author: { '@type': 'Person', name: review.author },
+    reviewBody: review.body,
+    reviewRating: { '@type': 'Rating', ratingValue: review.rating, bestRating: 5 },
+  })) : undefined,
+};
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#0d1b2a" />
+    <meta name="description" content={description} />
+    {!publicSiteUrl && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    {canonicalUrl && <meta property="og:image" content={new URL(`${baseUrl}og-idraulica-bertolino.svg`, canonicalUrl).toString()} />}
+    {canonicalUrl && <meta property="og:image:alt" content="Idraulica Bertolino a Torino: Quando l'acqua non aspetta, arriviamo noi." />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    {(Astro.url.pathname === '/' || Astro.url.pathname === baseUrl) && <link rel="preload" as="image" href={`${baseUrl}images/technician-workshop-mobile-656.webp`} imagesrcset={`${baseUrl}images/technician-workshop-mobile-656.webp 656w, ${baseUrl}images/technician-workshop-mobile-960.webp 960w, ${baseUrl}images/technician-workshop-mobile-1200.webp 1200w`} imagesizes="90vw" media="(max-width: 63.99rem)" type="image/webp" fetchpriority="high" />}
+    <link rel="preload" href={`${baseUrl}fonts/barlow-condensed-700.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`${baseUrl}fonts/ibm-plex-sans-variable.woff2`} as="font" type="font/woff2" crossorigin />
+    <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(businessSchema).replace(/</g, '\\u003c')} />
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+    <header class="site-header" transition:persist>
+      <a class="brand" href={withBase('/')}>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M8 11h12a6 6 0 0 1 6 6v2" stroke="currentColor" stroke-width="3" stroke-linecap="square" />
+            <path d="M8 7v8m18 4h6v7a4 4 0 0 1-4 4h-5" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter" />
+            <path d="M23 27c-2 3-3 4-3 6a4 4 0 0 0 8 0c0-2-2-4-5-6Z" fill="#19b8c7" />
+          </svg>
+        </span>
+        <span class="brand-copy"><strong>Idraulica Bertolino</strong><small>Torino &amp; cintura</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigazione principale">
+        <a href={withBase('/servizi')}>Servizi</a>
+        <a href={withBase('/lavori')}>Lavori</a>
+        <a href={withBase('/chi-siamo')}>Chi siamo</a>
+        <a href={withBase('/zone-servite')}>Zone</a>
+        <a href={withBase('/faq')}>FAQ</a>
+      </nav>
+      <div class="header-actions">
+        <span class="availability" data-availability data-hours={JSON.stringify(site.hours)} data-state="unconfigured" aria-live="polite"><i aria-hidden="true"></i><span>Orari da confermare</span></span>
+        <a class="button button-small button-orange" href={phoneHref} data-context-cta data-open-label="Chiama ora" data-closed-label="Scrivici su WhatsApp" data-open-href={phoneHref} data-closed-href={whatsappHref}><span data-cta-label>Chiama ora</span> <span aria-hidden="true">↗</span></a>
+      </div>
+      <button class="menu-toggle" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
+      </button>
+    </header>
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Navigazione mobile" hidden transition:persist>
+      <a href={withBase('/servizi')}>Servizi</a>
+      <a href={withBase('/lavori')}>Lavori</a>
+      <a href={withBase('/chi-siamo')}>Chi siamo</a>
+      <a href={withBase('/zone-servite')}>Zone servite</a>
+      <a href={withBase('/faq')}>FAQ</a>
+      <a href={withBase('/contatti')}>Richiedi preventivo</a>
+    </nav>
+    <main id="contenuto">
+      <slot />
+    </main>
+    <CookieBanner />
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href={withBase('/')}>
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M8 11h12a6 6 0 0 1 6 6v2" stroke="currentColor" stroke-width="3" stroke-linecap="square" />
+              <path d="M8 7v8m18 4h6v7a4 4 0 0 1-4 4h-5" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter" />
+              <path d="M23 27c-2 3-3 4-3 6a4 4 0 0 0 8 0c0-2-2-4-5-6Z" fill="#19b8c7" />
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>Idraulica Bertolino</strong><small>Torino &amp; cintura</small></span>
+        </a>
+        <p class="footer-motto">Un lavoro fatto bene. Una parola mantenuta.</p>
+        <p class="footer-area">Interventi idraulici, caldaie e bagni a Torino e comuni della prima cintura.</p>
+      </div>
+      <div class="footer-columns">
+        <div class="footer-col">
+          <strong>Navigazione</strong>
+          <a href={withBase('/servizi')}>Servizi</a>
+          <a href={withBase('/lavori')}>Lavori</a>
+          <a href={withBase('/chi-siamo')}>Chi siamo</a>
+          <a href={withBase('/zone-servite')}>Zone servite</a>
+          <a href={withBase('/recensioni')}>Recensioni</a>
+          <a href={withBase('/faq')}>Domande frequenti</a>
+          <a href={withBase('/cosa-fare-se-hai-una-perdita')}>Cosa fare se hai una perdita</a>
+        </div>
+        <div class="footer-col">
+          <strong>Contatti e note</strong>
+          <a href={withBase('/contatti')}>Richiedi un preventivo</a>
+          {site.phone ? <a href={`tel:${site.phone}`}>{site.phone}</a> : <span class="footer-muted">Telefono in attivazione</span>}
+          {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span class="footer-muted">Email in attivazione</span>}
+          <a href={withBase('/privacy')}>Informativa privacy</a>
+          <a href={withBase('/cookie')}>Cookie</a>
+          <button type="button" data-open-cookie>Preferenze cookie</button>
+        </div>
+      </div>
+      <small class="copyright">© {new Date().getFullYear()} {site.legalName}. Tutti i diritti riservati.</small>
+    </footer>
+    <ContactDock />
+    <script>import '../scripts/interactions';</script>
+  </body>
+</html>

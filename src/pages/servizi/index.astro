@@ -1,0 +1,25 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { withBase } from '../../utils/paths';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import services from '../../data/services.json';
+
+export const prerender = true;
+---
+
+<SiteLayout title="Servizi idraulici a Torino | Idraulica Bertolino" description="Pronto intervento, caldaie, riscaldamento e ristrutturazione bagno a Torino e cintura. Scopri i servizi di Idraulica Bertolino.">
+  <section class="page-hero" data-reveal>
+    <p class="section-eyebrow">Cosa facciamo</p>
+    <h1>Un aiuto concreto,<br /><span>per ogni esigenza.</span></h1>
+    <p>Dal rubinetto che perde al bagno da rifare. Ascoltiamo, valutiamo e ti spieghiamo come intervenire.</p>
+    <a class="button button-orange" href={withBase('/contatti')}>Parliamone <span aria-hidden="true">↗</span></a>
+  </section>
+  <section class="section section-pale" aria-labelledby="services-title">
+    <SectionHeading eyebrow="I nostri servizi" title="La soluzione giusta parte da un confronto." description="Raccontaci il problema: insieme capiamo di cosa hai bisogno e come procedere." />
+    <div class="service-grid service-grid-full service-grid-editorial" data-stagger>
+      {services.map((service) => <ServiceCard {...service} />)}
+    </div>
+    <p class="section-stock-note">Le fotografie dei servizi sono immagini stock illustrative.</p>
+  </section>
+</SiteLayout>
